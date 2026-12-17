@@ -1,0 +1,15 @@
+{
+    "handles": ["TravelSashimi", "TrainMakerG5"],
+    "showRealName": false,
+    "events": [],
+    "social": [
+        {
+            "labelKey": "github",
+            "url": "https://github.com/TrainMakerG5"
+        },
+        {
+            "labelKey": "atcoder",
+            "url": "https://atcoder.jp/users/TravelSashimi"
+        }
+    ]
+}

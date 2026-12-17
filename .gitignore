@@ -1,0 +1,7 @@
+node_modules/
+dist/
+profile.local.json
+docs/
+.env*
+.test/
+*.log
