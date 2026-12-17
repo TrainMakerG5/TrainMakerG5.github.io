@@ -167,7 +167,7 @@ article { grid-area:1/1; padding:4vh 4vw 0 0; min-width:0 }
 .cover,.copy { animation:enter .18s ease-out }
 @keyframes enter { from { opacity:.2; transform:translateY(4px) } }
 h2 { font-size:clamp(32px,3vw,60px); letter-spacing:-.04em; line-height:1.14; margin:24px 0 12px; overflow-wrap:anywhere }
-p { max-width:62ch; margin:12px 0; overflow-wrap:anywhere }
+p { max-width:62ch; margin:12px 0; font-size:18px; overflow-wrap:anywhere }
 .names { font-weight:650; font-size:18px }
 small { color:#a3aca9; font-weight:400 }
 .names small,p>small { display:block }
@@ -181,6 +181,7 @@ body:has(dialog[open]) { overflow:hidden }
 dialog>button { display:block; margin:0 0 18px auto }
 @media(max-width:839px) {
     .site { --bar:68px }
+    p { font-size:16px }
     .brand { font-size:17px; gap:6px }
     .brand svg { width:28px }
     nav { gap:18px }

@@ -25,6 +25,7 @@
     },
     {
         "id": "novellog",
+        "kind": "solo",
         "order": 1,
         "tech": [
             "Android",
@@ -43,23 +44,21 @@
         "text": {
             "ja": {
                 "title": "Novellog",
-                "summary": "シームレスな執筆活動を。オフラインで原稿を編集し、GitHubを通じて端末間で同期できるAndroidアプリです。小説以外にも応用ができる設計になっています。",
-                "role": "個人開発"
+                "summary": "シームレスな執筆活動を。オフラインで原稿を編集し、GitHubを通じて端末間で同期できるAndroidアプリです。小説以外にも応用ができる設計になっています。"
             },
             "en": {
                 "title": "Novellog",
-                "summary": "For a seamless writing experience. An Android app for editing drafts offline and syncing them across devices via GitHub. It is also designed to be adaptable beyond novels.",
-                "role": "Solo development"
+                "summary": "For a seamless writing experience. An Android app for editing drafts offline and syncing them across devices via GitHub. It is also designed to be adaptable beyond novels."
             },
             "fr": {
                 "title": "Novellog",
-                "summary": "Pour une expérience d’écriture fluide. Une application Android qui permet de modifier vos manuscrits hors ligne et de les synchroniser entre vos appareils via GitHub. Elle est également conçue pour s’adapter à d’autres usages au-delà du roman.",
-                "role": "Développement individuel"
+                "summary": "Pour une expérience d’écriture fluide. Une application Android qui permet de modifier vos manuscrits hors ligne et de les synchroniser entre vos appareils via GitHub. Elle est également conçue pour s’adapter à d’autres usages au-delà du roman."
             }
         }
     },
     {
         "id": "sichi",
+        "kind": "team",
         "order": 2,
         "tech": [
             "XB-01",
@@ -78,19 +77,19 @@
         "text": {
             "ja": {
                 "title": "SICHI2026",
-                "subtitle": "展示",
+                "subtitle": "コンテスト",
                 "summary": "センサーの信号から集中状態を推定する研究プロジェクト。計測したデータをPCで受け取り、アプリでの解析につなげます。",
                 "role": "プロジェクトマネジメント、C#サーバ開発"
             },
             "en": {
                 "title": "SICHI2026",
-                "subtitle": "Exhibition",
+                "subtitle": "Contest",
                 "summary": "A research project exploring how to estimate concentration from sensor signals. A computer relays measurements to an app for analysis.",
                 "role": "Project management and server development in C#"
             },
             "fr": {
                 "title": "SICHI2026",
-                "subtitle": "Exposition",
+                "subtitle": "Concours",
                 "summary": "Ce projet de recherche explore comment estimer la concentration à partir de signaux de capteurs. Un ordinateur transmet les mesures à une application pour analyse.",
                 "role": "Gestion de projet et développement du serveur en C#"
             }
@@ -98,6 +97,7 @@
     },
     {
         "id": "MyDiscordBox",
+        "kind": "solo",
         "order": 3,
         "tech": [
             "Python",
@@ -116,18 +116,15 @@
         "text": {
             "ja": {
                 "title": "DiscordBot",
-                "summary": "少し便利なものからおふざけのものまで、雑多にプログラムを作っています。",
-                "role": "個人開発"
+                "summary": "少し便利なものからおふざけのものまで、雑多にプログラムを作っています。"
             },
             "en": {
                 "title": "DiscordBot",
-                "summary": "A mixed collection of Discord bots and scripts, ranging from mildly handy utilities to playful experiments.",
-                "role": "Solo development"
+                "summary": "A mixed collection of Discord bots and scripts, ranging from mildly handy utilities to playful experiments."
             },
             "fr": {
                 "title": "DiscordBot",
-                "summary": "Une collection variée de bots Discord et de scripts, allant de petits outils pratiques à des créations plus ludiques.",
-                "role": "Développement individuel"
+                "summary": "Une collection variée de bots Discord et de scripts, allant de petits outils pratiques à des créations plus ludiques."
             }
         }
     }

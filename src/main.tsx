@@ -13,7 +13,7 @@ type Lang = typeof langs[number];
 type Link = { labelKey: string; url: string; label?: Partial<Record<Lang,string>> };
 type Entry = { title: string; subtitle?: string; summary: string; role?: string; alt?: string };
 type Work = {
-    id: string; sourceLang?: Lang; text: Partial<Record<Lang,Entry>>;
+    id: string; kind?: "solo" | "team"; sourceLang?: Lang; text: Partial<Record<Lang,Entry>>;
     art: Art; links?: Link[]; tech?: string[]; period?: string;
 };
 type EventItem = { presenters?: string[]; month: string; name: string; url?: string };
@@ -34,7 +34,9 @@ const words: Record<string,string[]> = {
     back:["先頭へ戻る","Back to top","Retour en haut"],
     menu:["一覧","Index","Sommaire"],
     prev:["前へ","Previous","Précédent"], next:["次へ","Next","Suivant"],
-    close:["閉じる","Close","Fermer"], role:["担当","Role","Rôle"],
+    close:["閉じる","Close","Fermer"], kind:["種別","Type","Type"],
+    solo:["個人","Solo","Individuel"], team:["チーム","Team","Équipe"],
+    role:["担当","Role","Rôle"],
     events:["研究・展示実績","Talks & exhibitions","Présentations et expositions"],
     source:["原文","Original","Original"], slides:["公式資料","Official material","Documentation officielle"],
     repo:["GitHubでコードを見る","View code on GitHub","Voir le code sur GitHub"],
@@ -293,6 +295,7 @@ function App() {
                         {about && <div className={styles.names}>{handles.join(" / ")}{realName && <small>{realName}</small>}</div>}
                         {small && tech}
                         <p>{field(work,"summary")}</p>
+                        {work.kind && <p><b>{tr("kind")}</b>　{tr(work.kind)}</p>}
                         {current(work,"role") && <p><b>{tr("role")}</b>　{field(work,"role")}</p>}
                         {!small && tech}
                         {about && profile.events.length>0 && <section><h3>{tr("events")}</h3>
