@@ -20,8 +20,15 @@ type EventItem = { presenters?: string[]; month: string; name: string; url?: str
 declare const __WORKS__: Work[], __NAME__: string;
 const works = __WORKS__, realName = __NAME__;
 const handles = profile.handles;
-const colors = { ja:"#55dfb1", en:"#60cefa", fr:"#b69bff" };
+const colors = { ja:"#60cefa", en:"#55dfb1", fr:"#b69bff" };
 const names = { ja:"日本語", en:"English", fr:"Français" };
+const wavePath = "M1 16H6Q8 16 9 12L11 6Q13 1 14 8L17 25Q19 33 21 23L25 5Q27 -1 28 8L31 22Q32 26 34 20L35 17Q36 16 41 16";
+
+// 言語ごとのアクセントカラーを反映したファビコンの Data URL を生成します。
+function faviconHref(stroke: string) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="#0b0d0e" stroke="#222729" stroke-width="1.5"/><path transform="translate(5.75 12) scale(1.25)" d="${wavePath}" fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+}
 const words: Record<string,string[]> = {
     view:["作品を見る","View work","Voir les projets"],
     back:["先頭へ戻る","Back to top","Retour en haut"],
@@ -67,6 +74,7 @@ function App() {
     const list = useRef<HTMLDivElement>(null);
     const top = useRef<HTMLElement>(null);
     const detail = useRef<HTMLElement>(null);
+    const glow = useRef<HTMLDivElement>(null);
     const start = useRef<{x:number;y:number}|null>(null);
     const anchor = useRef<{el:Element; y:number}|null>(null);
     const tr = (key:string) => words[key]?.[langs.indexOf(lang)] ?? key;
@@ -86,6 +94,16 @@ function App() {
         const timer = setInterval(() => changeAlias(n=>1-n),8000);
         return () => clearInterval(timer);
     },[still]);
+    useEffect(() => {
+        let icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+        if (!icon) {
+            icon = document.createElement("link");
+            icon.rel = "icon";
+            icon.type = "image/svg+xml";
+            document.head.appendChild(icon);
+        }
+        icon.href = faviconHref(color);
+    },[color]);
     useLayoutEffect(() => {
         document.documentElement.lang = lang;
         if (anchor.current) {
@@ -100,6 +118,78 @@ function App() {
             list.current?.querySelector<HTMLButtonElement>("button[aria-current]")?.focus();
         }
     },[small]);
+    useEffect(() => {
+        if (still || !matchMedia("(hover: hover)").matches) return;
+        const el = glow.current;
+        if (!el) return;
+        let frame = 0, active = false, hovering = false, x = 0, y = 0, tx = 0, ty = 0;
+        // カーソル位置へ滑らかに追従させ、静止時は描画ループを停止します。
+        function tick() {
+            x += (tx - x) * .14;
+            y += (ty - y) * .14;
+            el!.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+            if (Math.hypot(tx - x, ty - y) > .35) {
+                frame = requestAnimationFrame(tick);
+            } else {
+                frame = 0;
+            }
+        }
+        function move(e: PointerEvent) {
+            if (e.pointerType !== "mouse") return;
+            tx = e.clientX;
+            ty = e.clientY;
+            const nextHover = e.target instanceof Element && Boolean(e.target.closest("a,button"));
+            if (nextHover !== hovering) {
+                hovering = nextHover;
+                el!.dataset.hover = String(hovering);
+            }
+            if (!active) {
+                active = true;
+                x = tx;
+                y = ty;
+                el!.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+                el!.style.opacity = "1";
+                return;
+            }
+            if (!frame) frame = requestAnimationFrame(tick);
+        }
+        function down(e: PointerEvent) {
+            if (e.pointerType !== "mouse") return;
+            el!.dataset.down = "true";
+            const host = el!.parentElement;
+            if (!host) return;
+            const wave = document.createElement("span");
+            wave.className = styles.ripple;
+            wave.setAttribute("aria-hidden","true");
+            wave.style.setProperty("--rx",`${e.clientX}px`);
+            wave.style.setProperty("--ry",`${e.clientY}px`);
+            wave.addEventListener("animationend",() => wave.remove(),{once:true});
+            host.appendChild(wave);
+        }
+        function up() {
+            el!.dataset.down = "false";
+        }
+        function hide() {
+            active = false;
+            hovering = false;
+            el!.dataset.hover = "false";
+            el!.dataset.down = "false";
+            el!.style.opacity = "0";
+        }
+        window.addEventListener("pointermove",move,{passive:true});
+        window.addEventListener("pointerdown",down,{passive:true});
+        window.addEventListener("pointerup",up,{passive:true});
+        document.documentElement.addEventListener("pointerleave",hide);
+        window.addEventListener("blur",hide);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("pointermove",move);
+            window.removeEventListener("pointerdown",down);
+            window.removeEventListener("pointerup",up);
+            document.documentElement.removeEventListener("pointerleave",hide);
+            window.removeEventListener("blur",hide);
+        };
+    },[still]);
     useEffect(() => {
         const observer = new IntersectionObserver(([e])=>setReading(e.intersectionRatio < .25), {threshold:[.25]});
         observer.observe(top.current!);
@@ -150,10 +240,11 @@ function App() {
     const links:Link[] = [...(work.links??[]),...(about?profile.social:[])];
     const tech = work.tech?.length ? <div className={styles.tech}>{work.tech.map(t=><code key={t}>{t}</code>)}</div> : null;
     return <div className={styles.site} style={{"--accent":color} as CSSProperties}>
+        <div ref={glow} className={styles.glow} aria-hidden="true"><span className={styles.ring}/></div>
         <header>
             <a href="#home" aria-label={tr("back")} className={styles.brand}>
                 <svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true">
-                    <path d="M1 16H6Q8 16 9 12L11 6Q13 1 14 8L17 25Q19 33 21 23L25 5Q27 -1 28 8L31 22Q32 26 34 20L35 17Q36 16 41 16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/>
+                    <path d={wavePath} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/>
                 </svg>
                 <span style={{opacity:reading?1:0}}>{handles[0]}</span>
             </a>
