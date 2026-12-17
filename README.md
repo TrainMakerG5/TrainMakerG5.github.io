@@ -62,7 +62,7 @@ Node.js と npm を使用します。初回は `npm ci` で依存パッケージ
 
 1. 掲載許可・担当表記・翻訳・外部リンクを確認し、[content/works.json](content/works.json) を最新の状態にします（未作成の場合は `npm run release` が失敗します）。公開する画像のみを `public/` に配置します。
 2. GitHub リポジトリの **Settings > Pages** を開き、Build and deployment の Source を **GitHub Actions** に設定します。
-3. `main` ブランチへ push（または Actions タブから手動実行）すると、[.github/workflows/deploy.yml](.github/workflows/deploy.yml) が `npm run release` を実行し、`dist/` を GitHub Pages（`*.github.io`）へ自動デプロイします。
+3. `master` ブランチへ push（または Actions タブから手動実行）すると、[.github/workflows/deploy.yml](.github/workflows/deploy.yml) が `npm run release` を実行し、`dist/` を GitHub Pages（`*.github.io`）へ自動デプロイします。
    - ユーザーサイト（`<username>.github.io`）でもプロジェクトサイト（`<username>.github.io/<repo>/`）でも、ワークフロー内で `SITE_BASE` が自動設定されます。
    - `profile.json` の `showRealName` が `true` のときだけリポジトリ Secret の `REAL_NAME_ROMANIZED` を参照します。オフ時は Secret にアクセスしないため、原稿・画像・リンク先資料に本名が含まれていないかも個別に点検してください。
 4. ローカルで公開用ビルドを確認する場合は `npm run release`（必要に応じて環境変数 `SITE_BASE` を指定）を実行します。ベースパスの既定は相対指定（`./`）です。

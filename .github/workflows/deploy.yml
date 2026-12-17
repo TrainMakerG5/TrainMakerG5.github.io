@@ -2,7 +2,7 @@ name: Deploy portfolio to GitHub Pages
 on:
     push:
         branches:
-            - main
+            - master
     workflow_dispatch:
 permissions:
     contents: read
@@ -13,7 +13,7 @@ concurrency:
     cancel-in-progress: false
 jobs:
     build:
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
